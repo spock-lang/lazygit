@@ -92,7 +92,7 @@ func (self *patchTransformer) transformHeader() []string {
 			if strings.HasPrefix(line, "new file mode") {
 				continue
 			}
-			if line == "--- /dev/null" && strings.HasPrefix(header[idx+1], "+++ b/") {
+			if line == "--- /dev/null" && idx+1 < len(header) && strings.HasPrefix(header[idx+1], "+++ b/") {
 				line = "--- a/" + header[idx+1][6:]
 			}
 			result = append(result, line)
